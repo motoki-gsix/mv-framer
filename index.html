@@ -259,13 +259,22 @@
     pointer-events: none;
   }
 
-  /* ===== DESKTOP FRAME ===== */
+  /* ===== SCALE WRAPPER ===== */
+  #scaleWrapper {
+    transform-origin: center center;
+    /* JS sets transform: scale() */
+  }
+
+  /* ===== DESKTOP FRAME (always 1920×1080 internally) ===== */
   #desktopFrame {
+    width: 1920px;
+    height: 1080px;
     position: relative;
     border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(255,255,255,0.1);
     transition: box-shadow 0.3s;
+    flex-shrink: 0;
   }
   #desktopFrame:hover {
     box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 0 0.5px rgba(255,255,255,0.18);
@@ -610,8 +619,8 @@
       <div class="sidebar-label">ウィンドウサイズ</div>
       <div class="slider-row">
         <label>幅</label>
-        <input type="range" min="200" max="600" value="340" id="winWidthSlider" oninput="updateWinSize()">
-        <span class="val" id="winWidthVal">340</span>
+        <input type="range" min="400" max="1400" value="680" id="winWidthSlider" oninput="updateWinSize()">
+        <span class="val" id="winWidthVal">680</span>
       </div>
     </div>
 
@@ -667,14 +676,15 @@
   </div>
 
   <!-- CANVAS -->
-  <div class="canvas-area">
+  <div class="canvas-area" id="canvasArea">
     <div class="canvas-bg-dots"></div>
 
-    <div id="desktopFrame" style="width:960px; height:540px;">
+    <div id="scaleWrapper">
+    <div id="desktopFrame">
       <div class="desktop-bg" id="desktopBg" style="background:#3B4BC8;"></div>
 
       <!-- Desktop icons -->
-      <div class="desk-icon" id="icon-voicemail" style="left:6%; top:22%;">
+      <div class="desk-icon" id="icon-voicemail" style="left:5%; top:22%;">
         <div class="di-img" style="background:#fff;">
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
             <rect width="28" height="28" rx="6" fill="#f4f4f4"/>
@@ -688,7 +698,7 @@
         <div class="di-label">Voicemail.mp3</div>
       </div>
 
-      <div class="desk-icon" id="icon-kick" style="right:6%; top:18%;">
+      <div class="desk-icon" id="icon-kick" style="right:5%; top:16%;">
         <div class="di-img" style="background:#fff;">
           <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
             <rect width="32" height="32" rx="8" fill="#fef3e8"/>
@@ -704,7 +714,7 @@
         <div class="di-label">Kick.png</div>
       </div>
 
-      <div class="desk-icon" id="icon-mov169" style="left:6%; bottom:22%;">
+      <div class="desk-icon" id="icon-mov169" style="left:5%; bottom:20%;">
         <div class="di-img" style="background:#111; border:0.5px solid rgba(255,255,255,0.12);">
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
             <rect width="28" height="28" rx="6" fill="#1a1a1a"/>
@@ -715,7 +725,7 @@
         <div class="di-label">MOV169.mpg</div>
       </div>
 
-      <div class="desk-icon" id="icon-mov167" style="right:6%; top:50%;">
+      <div class="desk-icon" id="icon-mov167" style="right:5%; top:48%;">
         <div class="di-img" style="background:#111; border:0.5px solid rgba(255,255,255,0.12);">
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
             <rect width="28" height="28" rx="6" fill="#1a1a1a"/>
@@ -726,7 +736,7 @@
         <div class="di-label">MOV167.mpg</div>
       </div>
 
-      <div class="desk-icon" id="icon-mov166" style="right:6%; bottom:16%;">
+      <div class="desk-icon" id="icon-mov166" style="right:5%; bottom:14%;">
         <div class="di-img" style="background:#fff; border:0.5px solid rgba(0,0,0,0.08);">
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
             <rect width="28" height="28" rx="6" fill="#f8f8f5"/>
@@ -740,14 +750,14 @@
       </div>
 
       <!-- Camera window (draggable) -->
-      <div class="cam-win" id="camWin" style="top:10%; left:28%; width:340px;">
+      <div class="cam-win" id="camWin" style="top:8%; left:27%; width:680px;">
         <div class="win-titlebar" id="camTitlebar">
           <div class="tdot r"></div>
           <div class="tdot y"></div>
           <div class="tdot g"></div>
           <span class="win-title" id="camWinTitle">カメラ</span>
         </div>
-        <div class="cam-viewport" id="camViewport" style="height:255px;">
+        <div class="cam-viewport" id="camViewport" style="height:510px;">
           <video id="videoEl" loop playsinline style="width:100%;height:100%;object-fit:cover;display:none;"></video>
           <div class="drop-overlay" id="dropOverlay" onclick="document.getElementById('videoFileInput').click()">
             <div class="drop-icon">
@@ -796,7 +806,7 @@
       </div>
 
       <!-- Audio player window (draggable) -->
-      <div class="audio-win" id="audioWin" style="bottom:8%; left:35%; width:240px;">
+      <div class="audio-win" id="audioWin" style="bottom:6%; left:34%; width:480px;">
         <div class="win-titlebar" id="audioTitlebar">
           <div class="tdot r"></div>
           <div class="tdot y"></div>
@@ -856,6 +866,7 @@
       </div>
 
     </div><!-- /desktopFrame -->
+    </div><!-- /scaleWrapper -->
     <canvas id="exportCanvas"></canvas>
   </div>
 </div>
@@ -863,6 +874,20 @@
 <div class="tip" id="tip"></div>
 
 <script>
+// ===== 1080p SCALE FIT =====
+const FRAME_W = 1920, FRAME_H = 1080;
+function fitScale() {
+  const area = document.getElementById('canvasArea');
+  const aw = area.clientWidth - 48;
+  const ah = area.clientHeight - 48;
+  const scale = Math.min(aw / FRAME_W, ah / FRAME_H);
+  document.getElementById('scaleWrapper').style.transform = `scale(${scale})`;
+  document.getElementById('scaleWrapper').style.width = FRAME_W + 'px';
+  document.getElementById('scaleWrapper').style.height = FRAME_H + 'px';
+}
+window.addEventListener('resize', fitScale);
+fitScale();
+
 // ===== STATE =====
 let isRecording = false;
 let mediaRecorder = null;
@@ -906,11 +931,10 @@ function setBgCustom(color) {
 function setWinPos(pos, el) {
   document.querySelectorAll('.pos-btn').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
-  const frame = document.getElementById('desktopFrame');
   const win = document.getElementById('camWin');
-  const fw = frame.offsetWidth, fh = frame.offsetHeight;
+  const fw = FRAME_W, fh = FRAME_H;
   const ww = win.offsetWidth, wh = win.offsetHeight;
-  const pad = 20;
+  const pad = 40;
   const positions = {
     tl: [pad, pad + 32],
     tc: [fw/2 - ww/2, pad + 32],
